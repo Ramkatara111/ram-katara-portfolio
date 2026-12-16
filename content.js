@@ -1,16 +1,15 @@
 /* Everything personal on the site lives here. Edit this file, nothing else. */
 window.SITE = {
-  first: "RAM", last: "KATARA", name: "Ram Katara", initials: "RK",
+  first: "RAM", last: "KATARA", name: "Ram Katara", logo: "ram",
   email: "ramkatara1115off@gmail.com",
   github: "https://github.com/Ramkatara111", githubName: "Ramkatara111",
   linkedin: "https://www.linkedin.com/in/ram-katara1115",
   resume: "",              // paste a Google Drive link here and the resume button appears in the nav
-  portrait: "assets/portrait.webp",
+  hero: "figure",          // what sits between the names: "figure", "headphones" or "none"
 
   roles: ["Full stack developer", "Web developer", "Backend developer", "Vice President, GDG MAIT"],
   tagline: ["Building full-stack web apps,", "secure REST APIs, and", "AI-powered tools that make", "everyday decisions simpler."],
 
-  board: [["REACT", "React"], ["NODE.JS", "Node"], ["MONGODB", "Mongo"], ["FASTAPI", "FastAPI"], ["PYTHON", "Python"], ["GEMINI", "Gemini"], ["DOCKER", "Docker"]],
   stats: [["3", "Live projects"], ["400+", "Automated tests"], ["10+", "Hackathons"], ["6+", "Events organized"]],
 
   projects: [

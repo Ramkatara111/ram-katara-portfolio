@@ -15,17 +15,17 @@ const icon = {
 const socials = [["LinkedIn", S.linkedin], ["GitHub", S.github], ["Email", "mailto:" + S.email], ["Resume", S.resume]].filter(x => x[1])
   .map(([n, u]) => `<a href="${esc(u)}" aria-label="${n}" title="${n}" ${u.startsWith("mailto") ? "" : ext}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${icon[n]}</svg></a>`).join("");
 $$(".icons,.soc").forEach(e => e.innerHTML = socials);
-const pages = { home: ["hero", "projects", "contact"], projects: ["projects"], about: ["about"], experience: ["experience"], education: ["education"], contact: ["contact"] };
-const menu = Object.keys(pages).map(p => `<a href="#${p}" data-p="${p}">${p}</a>`).join("");
+const tabs = { home: "hero", projects: "projects", about: "about", experience: "experience", education: "education", contact: "contact" };
+const menu = Object.keys(tabs).map(p => `<a href="#${p}" data-p="${p}">${p}</a>`).join("");
 $(".links").innerHTML = menu; $("#menu").innerHTML = menu; $("#menu").replaceWith(...$("#menu").childNodes);
-$$(".sign").forEach(e => e.textContent = S.initials);
+$$(".sign").forEach(e => e.innerHTML = esc(S.logo) + "<i></i>");
 
 /* ---------- content ---------- */
 $(".nm.a").textContent = S.first; $(".nm.b").textContent = S.last;
-$(".who img").src = S.portrait;
+const art = { figure: ["assets/figure.webp", 1015, 1230], headphones: ["assets/headphones.webp", 999, 880] }[S.hero], pic = $(".who img");
+$(".who").classList.add("v-" + (art ? S.hero : "none"));
+if (art) { pic.width = art[1]; pic.height = art[2]; pic.src = art[0]; } else pic.remove();
 $(".pitch h2").innerHTML = S.tagline.map(esc).join("<br>");
-$(".gh").innerHTML = `<a href="${esc(S.github)}" ${ext}>${esc(S.githubName)}<i>↗</i></a>`;
-$(".keys").innerHTML = S.board.map(b => `<span>${esc(b[1])}</span>`).join("");
 $(".stats").innerHTML = S.stats.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
 $(".more").href = S.github;
 $(".list").innerHTML = S.projects.map((p, i) => `<article class="project r">
@@ -69,31 +69,38 @@ $("footer p").textContent = `© ${new Date().getFullYear()} ${S.name}`;
   }, 2800);
 }
 
-/* ---------- LED board: 44 x 7 grid that spells the stack in a 5 x 7 font ---------- */
+/* ---------- project showcase: rotates through the projects, pauses on hover or focus ---------- */
 {
-  const F = { A: "7e1111117e", B: "7f49494936", C: "3e41414122", D: "7f4141221c", E: "7f49494941", F: "7f09090901", G: "3e4149497a", H: "7f0808087f", I: "00417f4100", J: "2040413f01", K: "7f08142241", L: "7f40404040", M: "7f020c027f", N: "7f0408107f", O: "3e4141413e", P: "7f09090906", Q: "3e4151215e", R: "7f09192946", S: "4649494931", T: "01017f0101", U: "3f4040403f", V: "1f2040201f", W: "3f4038403f", X: "6314081463", Y: "0708700807", Z: "6151494543", ".": "0060600000", "+": "08083e0808", " ": "0000000000" };
-  const box = $(".leds"), C = 44; box.innerHTML = Array.from({ length: C * 7 }, (_, i) => `<i style="--c:${i / 7 | 0}"></i>`).join("");
-  const cell = [...box.children], keys = $$(".keys span"); let n = 0;
-  const draw = w => {
-    const cols = [...w].flatMap(ch => [...(F[ch] || F[" "]).match(/../g).map(h => parseInt(h, 16)), 0]); cols.pop();
-    const off = (C - cols.length) >> 1;
-    cell.forEach((e, i) => {
-      const c = (i / 7 | 0) - off, on = cols[c] >> (i % 7) & 1, r = Math.random();
-      e.className = on ? (r > .3 ? "l4" : "l3") : r > .93 ? "l2" : r > .8 ? "l1" : "";
-    });
-    keys.forEach((k, i) => k.className = i === n ? "now" : "");
-    box.setAttribute("aria-label", "Dot display reading " + w);
+  const box = $(".reel"), P = S.projects, hold = 4500; let n = 0, t0 = performance.now(), left = hold, paused = false;
+  $(".pick").innerHTML = P.map((p, i) => `<button type="button" data-i="${i}">${esc(p.title)}<i><b></b></i></button>`).join("");
+  $(".stage").innerHTML = P.map((p, i) => `<a href="#projects" data-i="${i}" aria-label="See ${esc(p.title)}: ${esc(p.subtitle)}"><img src="${esc(p.image)}" alt="" width="1536" height="1024"><span><em>${esc(p.category)}</em><strong>${esc(p.title)}</strong><small>${esc(p.subtitle)}</small><u>See project ↓</u></span></a>`).join("");
+  const btn = $$("button", box), card = $$(".stage a", box);
+  const set = i => {
+    n = i; left = hold; t0 = performance.now();
+    btn.forEach((b, k) => { b.setAttribute("aria-pressed", k === i); $("b", b).style.transform = `scaleX(${k === i && calm ? 1 : 0})`; });
+    card.forEach((c, k) => { c.classList.toggle("now", k === i); c.inert = k !== i; });
   };
-  setTimeout(() => draw(S.board[0][0]), calm ? 0 : 1500);
-  if (!calm) setInterval(() => { if (!document.hidden && !$("#hero").hidden) draw(S.board[n = (n + 1) % S.board.length][0]); }, 3600);
+  btn.forEach((b, i) => b.onclick = () => set(i));
+  card.forEach((c, i) => c.addEventListener("click", e => { e.preventDefault(); e.stopImmediatePropagation(); land($$(".project")[i], -100); }));
+  const pause = on => { if (on !== paused) { paused = on; on ? left -= performance.now() - t0 : t0 = performance.now(); } };
+  box.addEventListener("pointerenter", e => e.pointerType === "mouse" && pause(true)); box.addEventListener("pointerleave", () => pause(false));
+  box.addEventListener("focusin", e => e.target.matches(":focus-visible") && pause(true)); box.addEventListener("focusout", () => pause(false));
+  set(0);
+  if (!calm) requestAnimationFrame(function tick(t) {
+    if (!paused && scrollY < innerHeight) {
+      const rest = left - (t - t0); $("b", btn[n]).style.transform = `scaleX(${Math.min(1, Math.max(0, 1 - rest / hold))})`;
+      if (rest <= 0) set((n + 1) % P.length);
+    }
+    requestAnimationFrame(tick);
+  });
   const b = $(".board"), t = $(".tilt");
   if (!calm && matchMedia("(hover:hover)").matches) {
-    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; t.style.transform = `rotateX(${-y * 14}deg) rotateY(${x * 14}deg) scale(1.02)`; });
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; t.style.transform = `rotateX(${-y * 10}deg) rotateY(${x * 10}deg) scale(1.01)`; });
     b.addEventListener("pointerleave", () => t.style.transform = "");
   }
 }
 
-/* ---------- smooth scroll, reveals, pages ---------- */
+/* ---------- smooth scroll, reveals, tabs ---------- */
 let lenis = null;
 if (window.Lenis && !calm && matchMedia("(hover:hover)").matches) {
   lenis = new Lenis({ duration: 1.2, smoothWheel: true }); const f = t => { lenis.raf(t); requestAnimationFrame(f); }; requestAnimationFrame(f);
@@ -103,16 +110,28 @@ const sheet = $(".sheet"), burger = $(".burger");
 const toggle = o => { sheet.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); sheet.inert = !o; if (lenis) o ? lenis.stop() : lenis.start(); if (o) $("button", sheet).focus(); };
 burger.onclick = () => toggle(true); $("button", sheet).onclick = () => { toggle(false); burger.focus(); };
 addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("open")) { toggle(false); burger.focus(); } });
-const show = first => {
-  const p = pages[location.hash.slice(1)] ? location.hash.slice(1) : "home";
-  $$("main>section").forEach(s => s.hidden = !pages[p].includes(s.id));
-  $$("[data-p]").forEach(a => a.dataset.p === p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  toggle(false);
-  if (!first) lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0);
-  io.disconnect(); $$(".r").forEach(e => { e.classList.remove("in"); io.observe(e); });
+$$(".r").forEach(e => io.observe(e));
+// glide to an element, leaving room for the nav bar; offsets ignore the reveal animation's shift
+const land = (el, gap, jump) => {
+  let y = el ? gap : 0; for (let e = el; e; e = e.offsetParent) y += e.offsetTop;
+  if (lenis) lenis.scrollTo(y, jump ? { immediate: true, force: true } : { duration: 1.4, force: true });
+  else scrollTo({ top: y, behavior: jump || calm ? "instant" : "smooth" });
 };
-addEventListener("hashchange", () => show()); show(true); scrollTo(0, 0);
-$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { if (a.hash === (location.hash || "#home")) { e.preventDefault(); toggle(false); lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: "smooth" }); } }));
+const goTo = (p, jump) => land(p === "home" ? null : $(".lab", document.getElementById(tabs[p])), -108, jump);
+$$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); toggle(false); goTo(a.hash.slice(1));
+  try { history.replaceState(null, "", a.hash); } catch { }
+}));
+addEventListener("hashchange", () => { const p = location.hash.slice(1); if (tabs[p]) goTo(p); });
+if (tabs[location.hash.slice(1)]) addEventListener("load", () => goTo(location.hash.slice(1), true));
+// highlight the tab of the section being read
+let here = "";
+const spy = () => {
+  let p = "home"; for (const k in tabs) if (document.getElementById(tabs[k]).getBoundingClientRect().top <= innerHeight * .4) p = k;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) p = "contact";
+  if (p !== here) { here = p; $$("[data-p]").forEach(a => a.dataset.p === p ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
+};
+addEventListener("scroll", spy, { passive: true }); addEventListener("resize", spy); spy();
 const bar = () => $(".nav").classList.toggle("on", scrollY > 30); addEventListener("scroll", bar, { passive: true }); bar();
 
 /* ---------- contact form ---------- */
