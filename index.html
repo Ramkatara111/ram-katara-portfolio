@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ram Katara Portfolio</title>
+<meta name="description" content="Ram Katara, full stack developer. Projects, experience and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Ram Katara, Full Stack Developer"><meta property="og:description" content="Projects, experience and contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b1616'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Arimo:wght@700&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@400..700&family=JetBrains+Mono:wght@500&family=Outfit:wght@400..700&family=Tinos:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <div><a class="sign" href="#home" aria-label="Home">RK</a></div>
+  <div class="links"></div>
+  <div class="icons"></div>
+  <button class="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 5h20M2 12h20M13 19h9"/></svg></button>
+</nav>
+<div class="sheet" inert><button aria-label="Close menu">×</button><div id="menu"></div><div class="soc"></div></div>
+
+<main>
+<section class="hero" id="hero">
+  <svg class="orbit" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="band"><stop offset=".2" stop-color="#000"/><stop offset=".27" stop-color="#fff"/><stop offset=".73" stop-color="#fff"/><stop offset=".8" stop-color="#000"/></linearGradient>
+      <mask id="m"><rect width="1200" height="800" fill="url(#band)"/></mask>
+      <radialGradient id="g"><stop stop-color="#b90a14" stop-opacity=".25"/><stop offset=".5" stop-color="#a80812" stop-opacity=".17"/><stop offset="1" stop-color="#900" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="600" cy="400" rx="640" ry="520" fill="url(#g)"/>
+    <g mask="url(#m)" stroke="#fff" stroke-opacity=".24" stroke-width=".6">
+      <g class="o"><ellipse cx="600" cy="400" rx="600" ry="250" transform="rotate(-15 600 400)"/></g>
+      <g class="o"><ellipse cx="600" cy="400" rx="700" ry="200" transform="rotate(25 600 400)"/></g>
+      <g class="o"><ellipse cx="600" cy="400" rx="450" ry="350" transform="rotate(-40 600 400)"/></g>
+      <g class="o"><ellipse cx="600" cy="400" rx="550" ry="150" transform="rotate(10 600 400)"/></g>
+    </g>
+  </svg>
+  <div class="who"><h1><span class="nm a">RAM</span> <img src="assets/portrait.webp" alt="" width="1015" height="1230"> <span class="nm b">KATARA</span></h1></div>
+  <div class="pitch"><p class="role"><span></span></p><h2></h2></div>
+  <div class="board"><div class="tilt"><div class="gh"></div><div class="leds" role="img"></div><div class="keys" aria-hidden="true"></div><div class="stats"></div></div></div>
+</section>
+
+<section class="projects" id="projects"><div class="wrap">
+  <div class="top r"><div class="lab">Featured work</div><h2>Selected Projects</h2><div class="lab sub">Explore more open source work on GitHub.</div><a class="more" href="#" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a></div>
+  <div class="list"></div>
+</div></section>
+
+<section class="sec" id="about" hidden><div class="wrap">
+  <div class="head r"><div class="lab">About</div><h2 class="big">About Me</h2></div>
+  <div class="paper"><div class="editor r"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span><b>JS</b>AboutMe.js</span></div><div class="code"></div></div></div>
+</div></section>
+
+<section class="sec" id="experience" hidden><div class="wrap">
+  <div class="head r"><div class="lab">Career</div><h2 class="big">Professional<br>Experience</h2></div>
+  <div class="rows"></div>
+</div></section>
+
+<section class="sec" id="education" hidden><div class="wrap">
+  <div class="head r"><div class="lab">Education</div><h2 class="big">Education<br>&amp; Background</h2></div>
+  <div class="edu r"></div><div class="cards"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="head r"><div class="lab">Contact</div><h2 class="big">Let's build something<br>Extraordinary.</h2></div>
+  <div class="box">
+    <div class="pic r"><img src="assets/contact.webp" alt="Silhouette of a developer in headphones at a laptop by a bright window, with the words One more commit" width="970" height="1230"></div>
+    <div class="form r"><p></p>
+      <form><label class="sr" for="n">Your name</label><input id="n" name="name" autocomplete="name" placeholder="Your Name" required>
+      <label class="sr" for="e">Email address</label><input id="e" type="email" name="email" autocomplete="email" placeholder="Email Address" required>
+      <label class="sr" for="t">Message</label><textarea id="t" name="message" placeholder="Tell me about your project..." required></textarea>
+      <button>Send Message →</button></form>
+      <div class="note" role="status" hidden></div><p class="direct"></p></div>
+  </div>
+  <div class="quote r"></div>
+</div></section>
+</main>
+
+<footer><a class="sign" href="#home" aria-label="Home">RK</a><div><div class="soc"></div><p></p></div></footer>
+<script src="content.js"></script>
+<script src="assets/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
