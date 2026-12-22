@@ -116,6 +116,8 @@ h1,h2,h3,h4,h5,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-d
 .shot::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;translate:-140%;background:linear-gradient(90deg,#0000,#ffffff24,#0000);transform:skew(-25deg);transition:translate 1.2s;pointer-events:none}
 .shot.doctime{justify-content:flex-start;padding-left:30px}.shot.finsage img{width:76%;border-radius:12px}.shot.sahayak img{width:84%;border-radius:64px}
 @media(hover:hover){.project:hover .shot::before{opacity:1}.project:hover .shot::after{translate:430%}.project:hover .doctime img{transform:translate(-10px) scale(1.04)}.project:hover .finsage img{transform:scale(1.05) rotate(-2deg)}.project:hover .sahayak img{transform:translateY(8px) scale(1.06)}.project:hover h3{transform:translateX(4px)}}
+.group{margin:180px 0 96px;padding-top:90px;border-top:1px solid var(--line2)}.projects .group h2{max-width:14em;margin-bottom:28px;font-size:clamp(3rem,5.6vw,5.4rem);line-height:.98}.group p{max-width:640px;font-size:1.2rem;line-height:1.7;color:var(--soft)}
+.data .info h3{font-size:clamp(2.4rem,3.6vw,3.6rem);line-height:1}
 .info{max-width:540px}
 .meta{display:flex;gap:18px;margin-bottom:24px;font-size:.8rem;font-weight:600;letter-spacing:.33em;text-transform:uppercase;color:var(--dim)}.meta b{color:var(--red)}
 .info h3{font-size:clamp(3rem,5vw,4.8rem);font-weight:600;line-height:.95;letter-spacing:-.035em;transition:transform .5s}
@@ -200,7 +202,7 @@ footer p{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:#8a
   .pitch,.board{position:relative;left:auto;right:auto;bottom:auto;margin:34px auto 0;width:min(92%,560px);text-align:center}
   .role{letter-spacing:.24em;font-size:.76rem}.pitch h2{font-size:clamp(1.55rem,6vw,2.4rem);line-height:1.15}
   .board{width:min(92%,590px);--x:0}.board{text-align:left}
-  .project,.project:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:40px}.project:nth-child(even) .shot{order:0}.info{max-width:640px}.list{gap:120px}.project:not(:last-child)::after{bottom:-60px}
+  .project,.project:nth-child(even){display:flex;flex-direction:column;align-items:stretch;gap:40px}.project:nth-child(even) .shot{order:0}.info{max-width:640px}.list{gap:120px}.group{margin:120px 0 72px;padding-top:70px}.project:not(:last-child)::after{bottom:-60px}
   .rows::after{display:none}.row{grid-template-columns:1fr}.row .rgt{padding:0 0 40px}.row>.lft{padding-bottom:26px}
   .edu{grid-template-columns:1fr}.edu .lft{border:0;border-bottom:1px solid #ffffff1f}.edu>div{padding:40px 24px}.cards{grid-template-columns:1fr}
   .box{grid-template-columns:1fr;width:92%}.pic{height:auto;aspect-ratio:97/112;max-height:640px;border-right:0;border-bottom:1px solid var(--line);--x:0px}.form{--x:0px}.pic img{width:100%;object-position:50% 30%}
@@ -208,7 +210,7 @@ footer p{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:#8a
 @media(max-width:640px){
   .sec{padding:110px 0 70px}.projects{padding:80px 0 90px}.contact{padding:100px 0 20px}.head{margin-bottom:40px;text-align:center}
   .lab,.projects .lab{justify-content:center;gap:12px;letter-spacing:.2em;font-size:.72rem}.lab::before,.projects .lab::before{width:40px}
-  .big,.contact .big{font-size:2.8rem;line-height:1}.projects h2{font-size:3.1rem;margin-bottom:34px;letter-spacing:-.035em}.projects .top{text-align:center}.projects .sub::before{display:none}.more{margin:14px 0 56px}
+  .big,.contact .big{font-size:2.8rem;line-height:1}.projects h2{font-size:3.1rem;margin-bottom:34px;letter-spacing:-.035em}.projects .top{text-align:center}.projects .sub::before{display:none}.group{margin:90px 0 48px;padding-top:60px}.projects .group h2{font-size:2.5rem;margin-bottom:18px}.group p{font-size:1.05rem}.data .info h3{font-size:2.2rem}.more{margin:14px 0 56px}
   .shot,.shot.doctime{min-height:0;padding:18px;border-radius:16px;justify-content:center}.shot img,.shot.finsage img,.shot.sahayak img{width:100%;border-radius:14px}
   .info{text-align:center}.meta,.tags,.go{justify-content:center}.info h3{font-size:2.6rem}.info h4{margin:12px 0 20px;font-size:1.1rem}.info p{font-size:1rem}.info p+p{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.tags{gap:10px;margin-bottom:28px}.tags li{padding:8px 14px}
   .stage a{grid-template-columns:118px 1fr;gap:14px}.stage img{height:112px}.stage strong{font-size:1.35rem}.stage small{font-size:.8rem}.stage u{margin-top:8px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stats span{font-size:.68rem}

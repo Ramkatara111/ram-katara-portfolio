@@ -28,12 +28,14 @@ if (art) { pic.width = art[1]; pic.height = art[2]; pic.src = art[0]; } else pic
 $(".pitch h2").innerHTML = S.tagline.map(esc).join("<br>");
 $(".stats").innerHTML = S.stats.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
 $(".more").href = S.github;
-$(".list").innerHTML = S.projects.map((p, i) => `<article class="project r">
-  <div class="shot ${esc(p.slug)}"><img src="${esc(p.image)}" alt="${esc(p.title)}: ${esc(p.subtitle)}" width="1536" height="1024"></div>
+const project = (p, i) => `<article class="project r">
+  <div class="shot ${esc(p.slug)}"><img src="${esc(p.image)}" alt="${esc(p.title)}: ${esc(p.subtitle)}" width="${(p.size || [1536, 1024])[0]}" height="${(p.size || [1536, 1024])[1]}"></div>
   <div class="info"><div class="meta"><span>0${i + 1}</span><b>${esc(p.category)}</b></div><h3>${esc(p.title)}</h3><h4>${esc(p.subtitle)}</h4>
   <p>${esc(p.text)}</p><p>${esc(p.details)}</p>
   <ul class="tags">${p.tech.map((t, k) => `<li class="r" style="--d:${k * .05}s">${esc(t)}</li>`).join("")}</ul>
-  <div class="go"><a href="${esc(p.code)}" ${ext}>Source Code ↗</a>${p.live ? `<a href="${esc(p.live)}" ${ext}>View Project ↗</a>` : ""}</div></div></article>`).join("");
+  <div class="go"><a href="${esc(p.code)}" ${ext}>Source Code ↗</a>${p.live ? `<a href="${esc(p.live)}" ${ext}>View Project ↗</a>` : ""}</div></div></article>`;
+$(".list").innerHTML = S.projects.map(project).join("");
+$(".list.data").innerHTML = S.analytics.map(project).join("");
 
 { // AboutMe.js
   const str = t => `<span class="s">"${esc(t)}"</span>`, prop = k => `<span class="p">${k}</span>: `, out = [];

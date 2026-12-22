@@ -13,21 +13,40 @@ window.SITE = {
   stats: [["3", "Live projects"], ["400+", "Automated tests"], ["10+", "Hackathons"], ["6+", "Events organized"]],
 
   projects: [
+    { slug: "delvio", image: "assets/delvio.webp", category: "Agentic AI", title: "Delvio", subtitle: "AI Research Agent",
+      text: "An autonomous AI research agent that breaks topics into subquestions, searches the web, reads webpages and PDFs, evaluates source reliability, generates cited research reports and remembers findings using RAG.",
+      details: "23/23 answerable test questions passed and 7/7 unanswerable questions correctly declined. First-query time reduced from 24s to 7s, backed by 800+ automated tests.",
+      tech: ["Python", "FastAPI", "React", "TypeScript", "Tailwind CSS", "Gemini API", "Tavily", "ChromaDB", "ONNX Runtime"],
+      code: "https://github.com/Ramkatara111/Delvio" },
     { slug: "doctime", image: "assets/doctime.webp", category: "Healthcare", title: "DocTime", subtitle: "Doctor Appointment Booking Platform",
-      text: "DocTime is a full-stack appointment platform with separate patient, doctor and admin portals. Patients can discover doctors, book and track appointments, while doctors manage their own availability.",
+      text: "A full-stack appointment booking platform with separate patient, doctor and admin dashboards, role-based access control, secure authentication and appointment management.",
       details: "JWT authentication with role-based access control, slot validation that prevents double bookings, and image uploads through Multer and Cloudinary.",
       tech: ["React", "Node.js", "Express", "MongoDB", "JWT", "Cloudinary", "Multer"],
       code: "https://github.com/Ramkatara111/Doctime", live: "https://doc-time-rust.vercel.app/" },
-    { slug: "finsage", image: "assets/finsage.webp", category: "AI finance", title: "FinSage", subtitle: "AI-Powered Personal Finance Manager",
-      text: "FinSage helps people track monthly budgets and category-wise expenses through interactive dashboards. Google Gemini adds risk-categorized investment recommendations and a chat assistant.",
-      details: "JWT in HTTP-only cookies, bcrypt password hashing, protected API routes and user-specific data models, with fallback handling that keeps the AI features reliable.",
-      tech: ["React", "Node.js", "Express", "MongoDB", "Recharts", "Gemini API", "JWT"],
-      code: "https://github.com/Ramkatara111/Finsage", live: "https://fin-sage-rho.vercel.app/" },
-    { slug: "sahayak", image: "assets/sahayak.webp", category: "Civic tech", title: "Sahayak", subtitle: "Government Scheme Eligibility Finder",
-      text: "Sahayak checks eligibility for 100+ government schemes using fixed rules, then uses Gemini to explain how to apply. It asks 9 basic questions, then only the follow-ups that can change the result, instead of a fixed 23-question form.",
+    { slug: "sahayak", image: "assets/sahayak.webp", category: "Civic tech", title: "Sahayak", subtitle: "AI Government Scheme Assistant",
+      text: "An intelligent government scheme eligibility platform covering 104 central and state schemes. Uses a deterministic rule engine, adaptive follow-up questions, semantic ranking and AI-powered explanations.",
       details: "Available in 10 Indian languages, with automatic checks that translations never change a number or a link, and 400+ automated tests.",
-      tech: ["Python", "FastAPI", "React", "Tailwind CSS", "Gemini API", "Pytest"],
-      code: "https://github.com/Ramkatara111/Sahayak", live: "https://sahayak-zeso.onrender.com" }
+      tech: ["Python", "FastAPI", "React", "TypeScript", "Tailwind CSS", "Gemini API", "Pytest", "Vitest"],
+      code: "https://github.com/Ramkatara111/Sahayak", live: "https://sahayak-zeso.onrender.com/" },
+    { slug: "finsage", image: "assets/finsage.webp", category: "AI finance", title: "FinSage", subtitle: "AI Personal Finance Manager",
+      text: "A personal finance management application for tracking income, expenses, budgets and financial performance, with AI-powered investment recommendations and financial chat.",
+      details: "JWT in HTTP-only cookies, bcrypt password hashing, protected API routes and user-specific data models, with fallback handling that keeps the AI features reliable.",
+      tech: ["React", "Node.js", "Express", "MongoDB", "Gemini API", "Recharts", "JWT"],
+      code: "https://github.com/Ramkatara111/Finsage", live: "https://fin-sage-rho.vercel.app/" }
+  ],
+
+  // second group inside the Projects section
+  analytics: [
+    { slug: "youtube", image: "assets/youtube-analytics.webp", size: [1536, 864], category: "Power BI", title: "YouTube Performance Analyzer", subtitle: "Channel Performance Dashboard",
+      text: "An interactive Power BI analytics project analyzing YouTube channel performance, subscriber growth, engagement, sentiment, upload frequency and content strategy.",
+      details: "Three report pages: Channel Overview, Engagement & Behaviour, and Top Channel Deep Dive. One finding: the channel with the most uploads had the lowest engagement rate.",
+      tech: ["Power BI", "DAX", "Power Query", "Python", "YouTube API", "Jupyter Notebook", "Data Modeling"],
+      code: "https://github.com/Ramkatara111/youtube-performance-analyzer" },
+    { slug: "insurance", image: "assets/insurance-claims.webp", size: [1536, 853], category: "Data pipeline", title: "Insurance Claims Analytics Pipeline", subtitle: "ETL, Star Schema and Fraud Risk Scoring",
+      text: "An end-to-end analytics pipeline using Python ETL, PostgreSQL and a Kimball-style star schema, with SQL analysis, data quality auditing, fraud risk scoring and Power BI dashboards.",
+      details: "Loads a public dataset of 1,000 auto insurance claims and runs 14 data quality checks after every load, keeping the audit history across runs.",
+      tech: ["Python", "PostgreSQL 16", "SQL", "Power BI", "Docker", "Docker Compose", "ETL", "Star Schema"],
+      code: "https://github.com/Ramkatara111/insurance-claims-analytics" }
   ],
 
   about: {
